@@ -14,7 +14,7 @@
 - `xl/workbook.xml` 的 `<definedName>` 字面值本身是絕對路徑字串（舊版 MS Query／Access 連結殘留，如 `AccessDatabase`、`HTML_PathFile`），常帶 UNC 主機名與使用者名
 - `xl/externalLinks/_rels/externalLink*.xml.rels` 的 `Target`：外部連結真正藏路徑處（`externalLink*.xml` 本體乾淨）。老範本可有 20+ 個帶內部主機名、員工編號風使用者名或真人全名。用正規表達式讀出現有 Target（勿手 key，CJK 易轉譯錯），整批換成 `file:///C:\archive\external-model-NN.<原副檔名>` 佔位；死連結換路徑零風險（Excel 靠 `[N]SheetName!A1` 索引運作）
 - `vbaProject.bin`／`customProperty*.bin`：先 `strings | grep` 掃明文，無品牌則保留
-- `printerSettings/*.bin`、`calcChain.xml`、`metadata.xml`、`volatileDependencies.xml`、`customXml/item1-3.xml` 以往掃過乾淨，但每個新檔仍要掃一次，不因「上次乾淨」省略
+- `printerSettings/*.bin`、`calcChain.xml`、`metadata.xml`、`volatileDependencies.xml`、`customXml/item1-3.xml` 通常是乾淨的，但每個新檔仍要掃一次，不因「上次乾淨」省略
 
 ## 驗收
 
