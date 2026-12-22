@@ -1,5 +1,7 @@
 # Office xlsx/xlsm 去識別化（移除券商／作者品牌，給 demo 用）
 
+> 本流程會讀檔案內容，不屬於 SKILL.md 的隔離模式：只用來清掉不含個資的品牌與作者痕跡。檔案有個資時不要用。
+
 原則：**內容就地中和，不刪 OPC part**。刪 part 要連動改 `[Content_Types].xml` 與多個 `.rels`，極易壞檔；保留 part、清空／中和內容零結構風險，openpyxl 仍能開。
 
 ## 逐處掃描的痕跡點
