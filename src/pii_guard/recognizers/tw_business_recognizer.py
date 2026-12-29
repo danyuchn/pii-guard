@@ -76,16 +76,18 @@ class TwBusinessIdRecognizer(LocalRecognizer):
     @classmethod
     def _validate_checksum(cls, number: str) -> bool:
         """
-        Taiwan MOF checksum: sum weighted cross-products mod 10 == 0.
-        Special rule: when 7th digit (index 6) is '7', also accept (total - 1) % 10 == 0.
+        Taiwan MOF checksum: digit sum of the weighted products is divisible by 5
+        (by 10 before April 2023; every older number still passes).
+        Special rule: when 7th digit (index 6) is '7', also accept (total + 1) % 5 == 0.
         """
         if len(number) != 8 or not number.isdigit():
             return False
         total = sum((int(d) * w) // 10 + (int(d) * w) % 10 for d, w in zip(number, cls._WEIGHTS))
-        if total % 10 == 0:
+        if total % 5 == 0:
             return True
-        # Special case: 7 × 4 = 28 can also be counted as 9 (alternative path)
-        if number[6] == "7" and (total - 1) % 10 == 0:
+        # Special case: 7 × 4 = 28 gives 2 + 8 = 10, which may count as 1 or 0;
+        # total holds 10, so the two sums are total - 9 and total - 10
+        if number[6] == "7" and (total + 1) % 5 == 0:
             return True
         return False
 

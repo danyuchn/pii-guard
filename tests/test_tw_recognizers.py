@@ -206,13 +206,16 @@ class TestTwBusinessIdRecognizer:
     @pytest.mark.parametrize(
         "number,expected_valid",
         [
-            ("04595257", True),  # sum=40, 40%10==0
-            ("12345678", False),  # sum=42, 42%10==2
-            ("00000000", True),  # sum=0, 0%10==0 (edge case)
-            # 7th digit = 7 special rule: total%10 != 0 but (total-1)%10 == 0
-            ("10000070", True),  # d7=7, total=11, (11-1)%10==0 → special rule only
-            ("10000178", True),  # d7=7, total=21, (21-1)%10==0 → special rule only
-            ("10000276", True),  # d7=7, total=21, (21-1)%10==0 → special rule only
+            ("04595257", True),  # sum=40, 40%5==0
+            ("12345678", False),  # sum=42, 42%5==2 and 43%5==3
+            ("00000000", True),  # sum=0, 0%5==0 (edge case)
+            ("00000005", True),  # sum=5: valid since April 2023, not divisible by 10
+            ("00000001", False),  # sum=1
+            # 7th digit = 7 special rule: (total+1)%5 == 0
+            ("12345676", True),  # total=40, plain rule
+            ("12345675", True),  # total=39, (39+1)%5==0 → special rule only
+            ("12345670", True),  # total=34, (34+1)%5==0 → special rule only, since April 2023
+            ("10000070", False),  # total=11: neither 11 nor 12 is divisible by 5
         ],
     )
     def test_checksum(self, number, expected_valid):
